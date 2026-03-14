@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Books - MyLibrary</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background: var(--light); display: flex; flex-direction: column; min-height: 100vh; }
+        
+        /* Navbar */
+        header { background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        nav { max-width: 1200px; margin: 0 auto; padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--primary); text-decoration: none; }
+        .nav-links { display: flex; gap: 20px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+
+        /* Hero */
+        .hero { background: linear-gradient(135deg, var(--primary), #1d4ed8); color: white; padding: 4rem 1rem; text-align: center; }
+        .hero h1 { margin: 0 0 1rem 0; font-size: 2.5rem; }
+        .hero p { margin: 0 0 2rem 0; font-size: 1.2rem; opacity: 0.9; }
+        .cta-btn { background: white; color: var(--primary); padding: 10px 25px; text-decoration: none; border-radius: 5px; font-weight: bold; transition: transform 0.2s; display: inline-block; }
+        .cta-btn:hover { transform: translateY(-2px); }
+
+        /* Content */
+        main { flex: 1; max-width: 1200px; margin: 2rem auto; padding: 0 1rem; width: 100%; }
+        .book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2rem; }
+        .book-card { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
+        .book-card h3 { margin: 0 0 0.5rem 0; color: var(--dark); }
+        .book-card p { color: var(--gray); margin: 0 0 1rem 0; font-size: 0.9rem; }
+        .book-actions { margin-top: auto; display: flex; gap: 10px; }
+        .btn { padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; font-size: 0.9rem; text-align: center; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-outline { border: 1px solid var(--primary); color: var(--primary); background: transparent; }
+
+        /* Footer */
+        footer { background: var(--dark); color: white; text-align: center; padding: 2rem 1rem; margin-top: auto; }
+        footer p { margin: 0; opacity: 0.8; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: white; padding: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">MyLibrary</a>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Explore Our Collection</h1>
+        <p>We provide free access to educational books and resources.</p>
+        <a href="#available-books" class="cta-btn">Choose a Book</a>
+    </section>
+
+    <main id="available-books">
+        <h2>Available Books</h2>
+        <div class="book-grid">
+            <!-- Book 1 -->
+            <div class="book-card">
+                <h3>English Targeted</h3>
+                <p>Author: Esther Sungu</p>
+                <div class="book-actions">
+                    <a href="book-details.html" class="btn btn-outline">Details</a>
+                    <button class="btn btn-primary" onclick="borrowBook('English Targeted')">Borrow</button>
+                </div>
+            </div>
+            <!-- Book 2 -->
+            <div class="book-card">
+                <h3>Social Studies Targeted</h3>
+                <p>Author: Nelly Bianka</p>
+                <div class="book-actions">
+                    <a href="book-details.html" class="btn btn-outline">Details</a>
+                    <button class="btn btn-primary" onclick="borrowBook('Social Studies Targeted')">Borrow</button>
+                </div>
+            </div>
+            <!-- Book 3 -->
+            <div class="book-card">
+                <h3>Mathematics Targeted</h3>
+                <p>Author: Chelcy Snider</p>
+                <div class="book-actions">
+                    <a href="book-details.html" class="btn btn-outline">Details</a>
+                    <button class="btn btn-primary" onclick="borrowBook('Mathematics Targeted')">Borrow</button>
+                </div>
+            </div>
+            <!-- Book 4 -->
+            <div class="book-card">
+                <h3>Kiswahili Targeted</h3>
+                <p>Author: Bensouda Salie</p>
+                <div class="book-actions">
+                    <a href="book-details.html" class="btn btn-outline">Details</a>
+                    <button class="btn btn-primary" onclick="borrowBook('Kiswahili Targeted')">Borrow</button>
+                </div>
+            </div>
+             <!-- Book 5 -->
+             <div class="book-card">
+                <h3>Web Development</h3>
+                <p>Author: John Doe</p>
+                <div class="book-actions">
+                    <a href="book-details.html" class="btn btn-outline">Details</a>
+                    <button class="btn btn-primary" onclick="borrowBook('Web Development')">Borrow</button>
+                </div>
+            </div>
+            <!-- Book 6 -->
+            <div class="book-card">
+                <h3>Artificial Intelligence</h3>
+                <p>Author: Jane Smith</p>
+                <div class="book-actions">
+                    <a href="book-details.html" class="btn btn-outline">Details</a>
+                    <button class="btn btn-primary" onclick="borrowBook('Artificial Intelligence')">Borrow</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MyLibrary. All rights reserved.</p>
+        <p>Our mission is to provide students and readers with easy access to knowledge.</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        function borrowBook(title) {
+            alert(`You have successfully requested to borrow: "${title}"\nPlease check your email for confirmation.`);
+        }
+    </script>
+</body>
+</html>

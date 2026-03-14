@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - MyLibrary</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background: var(--light); display: flex; flex-direction: column; min-height: 100vh; }
+        
+        /* Navbar */
+        header { background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        nav { max-width: 1200px; margin: 0 auto; padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--primary); text-decoration: none; }
+        .nav-links { display: flex; gap: 20px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+
+        /* Hero */
+        .hero { background: linear-gradient(135deg, var(--primary), #1d4ed8); color: white; padding: 5rem 1rem; text-align: center; }
+        .hero h1 { margin: 0 0 1rem 0; font-size: 3rem; }
+        .hero p { margin: 0 0 2rem 0; font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .cta-btn { background: white; color: var(--primary); padding: 12px 30px; text-decoration: none; border-radius: 5px; font-weight: bold; transition: transform 0.2s; display: inline-block; }
+        .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+
+        /* Content */
+        main { flex: 1; max-width: 1200px; margin: 2rem auto; padding: 0 1rem; width: 100%; }
+        .section-title { text-align: center; color: var(--dark); margin-bottom: 2rem; }
+        .book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2rem; }
+        .book-card { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); text-align: center; }
+        .book-card img { width: 100%; height: 300px; object-fit: cover; border-radius: 4px; margin-bottom: 1rem; }
+        .book-card h3 { margin: 1rem 0 0.5rem 0; color: var(--dark); }
+        .book-card p { color: var(--gray); margin: 0; font-size: 0.9rem; }
+        .book-card .author { font-weight: bold; color: var(--primary); display: block; margin-top: 5px; }
+
+        /* Footer */
+        footer { background: var(--dark); color: white; text-align: center; padding: 2rem 1rem; margin-top: auto; }
+        footer p { margin: 5px 0; opacity: 0.8; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: white; padding: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">MyLibrary</a>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Welcome to MyLibrary</h1>
+        <p>Our mission is to provide students and readers with easy access to knowledge through our online library.</p>
+        <a href="books.html" class="cta-btn">Browse Collection</a>
+    </section>
+
+    <main>
+        <h2 class="section-title">Featured Books</h2>
+        <div class="book-grid">
+            <!-- Book 1 -->
+            <div class="book-card">
+                <img src="English%20Tageter.jpg" alt="English Targeted">
+                <h3>English Targeted</h3>
+                <span class="author">Esther Sungu</span>
+                <p>Top Scholar Series</p>
+            </div>
+            <!-- Book 2 -->
+            <div class="book-card">
+                <img src="Social%20Stadies%20tageter.jpg" alt="Social Studies Targeter">
+                <h3>Social Studies Targeter
+              </h3>
+                <span class="author">Nelly Bianka</span>
+                <p>Top Scholar Series</p>
+            </div>
+            <!-- Book 3 -->
+            <div class="book-card">
+                <img src="MATHEMATICS%20TAGETER..jpg" alt="Mathematics Targeter">
+                <h3>Mathematics Targeter</h3>
+                <span class="author">Chelcy Snider</span>
+                <p>Top Scholar Series</p>
+            </div>
+            <!-- Book 4 -->
+            <div class="book-card">
+                <img src="CHLCY.jpg" alt="Kiswahili Targeter">
+                <h3>Kiswahili Sahili</h3>
+                <span class="author">Bensouda Salie</span>
+                <p>Grade 9 Edition</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MyLibrary. All rights reserved.</p>
+        <p>Discover thousands of books anytime, anywhere.</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

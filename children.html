@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Children's Books - MyLibrary</title>
+    <style>
+        :root { --primary: #2563eb; --dark: #1e293b; --light: #f8fafc; --gray: #64748b; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background: var(--light); display: flex; flex-direction: column; min-height: 100vh; }
+        header { background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        nav { max-width: 1200px; margin: 0 auto; padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--primary); text-decoration: none; }
+        .nav-links { display: flex; gap: 20px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; }
+        .nav-links a:hover { color: var(--primary); }
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+        .hero { background: linear-gradient(135deg, #ec4899, #db2777); color: white; padding: 3rem 1rem; text-align: center; }
+        main { flex: 1; max-width: 1200px; margin: 2rem auto; padding: 0 1rem; width: 100%; }
+        .book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2rem; }
+        .book-card { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); text-align: center; }
+        .book-card img { width: 100%; height: 300px; object-fit: cover; border-radius: 4px; margin-bottom: 1rem; background: #e2e8f0; }
+        .book-card h3 { margin: 1rem 0 0.5rem 0; color: var(--dark); }
+        .book-card p { color: var(--gray); margin: 0; font-size: 0.9rem; }
+        .book-card .author { font-weight: bold; color: var(--primary); display: block; margin-top: 5px; }
+        .btn { padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; margin-top: 1rem; }
+        .btn-primary { background: var(--primary); color: white; }
+        footer { background: var(--dark); color: white; text-align: center; padding: 2rem 1rem; margin-top: auto; }
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: white; padding: 1rem; }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">MyLibrary</a>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>🧸 Children's Books</h1>
+        <p>Fun and educational books for kids</p>
+    </section>
+
+    <main>
+        <div class="book-grid">
+            <div class="book-card">
+                <img src="https://placehold.co/250x300/ec4899/white?text=Children+Book+1" alt="Book Cover">
+                <h3>Fairy Tales</h3>
+                <span class="author">Emma Watson</span>
+                <p>Classic fairy tales collection</p>
+                <button class="btn btn-primary" onclick="borrowBook('Fairy Tales')">Borrow</button>
+            </div>
+            <div class="book-card">
+                <img src="https://placehold.co/250x300/ec4899/white?text=Children+Book+2" alt="Book Cover">
+                <h3>Adventure Stories</h3>
+                <span class="author">Chris Martin</span>
+                <p>Exciting adventures for kids</p>
+                <button class="btn btn-primary" onclick="borrowBook('Adventure Stories')">Borrow</button>
+            </div>
+            <div class="book-card">
+                <img src="https://placehold.co/250x300/ec4899/white?text=Children+Book+3" alt="Book Cover">
+                <h3>Learning ABC</h3>
+                <span class="author">Lisa Brown</span>
+                <p>Educational alphabet book</p>
+                <button class="btn btn-primary" onclick="borrowBook('Learning ABC')">Borrow</button>
+            </div>
+            <div class="book-card">
+                <img src="https://placehold.co/250x300/ec4899/white?text=Children+Book+4" alt="Book Cover">
+                <h3>Animal Friends</h3>
+                <span class="author">Tom Harris</span>
+                <p>Stories about animals</p>
+                <button class="btn btn-primary" onclick="borrowBook('Animal Friends')">Borrow</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MyLibrary. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
+        function borrowBook(title) { alert(`You have requested to borrow: "${title}"`); }
+    </script>
+</body>
+</html><
